@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jom Book TCA Anak!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            overflow: hidden;
+            padding: 25px;
+            border: 1px solid #f0f0f0;
+        }
+
+        /* Header Style ikut konsep gambar */
+        .header-box {
+            background-color: #A9DDF7; /* Biru lembut */
+            padding: 25px 15px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .header-box h1 {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #2c3e50;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .sub-description {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        /* Form Style */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            color: #4a4a4a;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1.5px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+
+        .form-group input:focus {
+            border-color: #FFA21F;
+            background-color: #fff;
+        }
+
+        .optional-tag {
+            font-size: 11px;
+            color: #aaa;
+            font-weight: normal;
+        }
+
+        /* Button Style (Guna warna Orange TCA dari gambar asal) */
+        .btn-submit {
+            background-color: #FFA21F;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 12px rgba(255, 162, 31, 0.2);
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        .btn-submit:hover {
+            background-color: #e58f1a;
+        }
+
+        /* Footer info */
+        .footer-note {
+            font-size: 11px;
+            color: #777;
+            text-align: center;
+            margin-top: 20px;
+            line-height: 1.5;
+            background: #fff5e6;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px dashed #FFA21F;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <h1>Jom book TCA anak!</h1>
+    </div>
+    
+    <div class="sub-description">
+        digital reminder ecosystem PICTO MATE by PICTORA
+    </div>
+
+    <form id="tcaForm">
+        <div class="form-group">
+            <label for="childName">Nama Anak <span class="optional-tag">(Opsional - elak keliru)</span></label>
+            <input type="text" id="childName" placeholder="Masukkan nama anak">
+        </div>
+
+        <div class="form-group">
+            <label for="tcaDate">Tarikh Temujanji (TCA)</label>
+            <input type="date" id="tcaDate" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tcaTime">Masa Temujanji</label>
+            <input type="time" id="tcaTime" required>
+        </div>
+
+        <button type="submit" class="btn-submit">
+            📅 Setkan ke Kalendar
+        </button>
+    </form>
+
+    <div class="footer-note">
+        <strong>Nota Peringatan:</strong> Sila hubungi PIC / nurse in charge sekiranya tidak dapat hadir atau ingin menukar tarikh TCA.
+    </div>
+</div>
+
+<script>
+    // MASUKKAN URL GOOGLE WEB APP EM DI SINI UTK DATA SHEET
+    const GOOGLE_SCRIPT_URL = 'SALIN_URL_WEB_APP_ANDA_DI_SINI';
+
+    document.getElementById('tcaForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const namaAnak = document.getElementById('childName').value.trim() || 'Anak';
+        const tarikhVal = document.getElementById('tcaDate').value;
+        const masaVal = document.getElementById('tcaTime').value;
+
+        if (!tarikhVal || !masaVal) return;
+
+        // 1. Format Tarikh & Masa untuk Google Calendar Link
+        const dateTimeStr = tarikhVal.replace(/-/g, '') + 'T' + masaVal.replace(/:/g, '') + '00';
+        
+        // Set durasi temujanji default 30 minit dalam kalendar
+        const endMasa = parseInt(masaVal.split(':')[1]) + 30;
+        let endJam = parseInt(masaVal.split(':')[0]);
+        let endMasaStr = endMasa;
+        if (endMasa >= 60) {
+            endJam += 1;
+            endMasaStr = endMasa - 60;
+        }
+        if (endJam < 10) endJam = '0' + endJam;
+        if (endMasaStr < 10) endMasaStr = '0' + endMasaStr;
+        const endDateTimeStr = tarikhVal.replace(/-/g, '') + 'T' + endJam + endMasaStr + '00';
+
+        // Details / Nota dalam kalendar (Peringatan 1 week diletakkan sebagai teks)
+        const tajukEvent = encodeURIComponent(`TCA ${namaAnak} - Klinik Kesihatan`);
+        const infoDetails = encodeURIComponent(`Digital reminder ecosystem PICTO MATE by PICTORA.\n\nREMINDER: Sila semak klinik 1 minggu sebelum temujanji!\n\nNota: Sila hubungi PIC/nurse in charge sekiranya xdpt hadir/ingin menukar TCA.`);
+        
+        const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${tajukEvent}&dates=${dateTimeStr}/${endDateTimeStr}&details=${infoDetails}&sf=true&output=xml`;
+
+        // 2. Hantar data jumlah pengguna ke Google Sheet secara rahsia (Background)
+        if (GOOGLE_SCRIPT_URL !== 'SALIN_URL_WEB_APP_ANDA_DI_SINI') {
+            fetch(`${GOOGLE_SCRIPT_URL}?nama=${encodeURIComponent(namaAnak)}`, { method: 'GET', mode: 'no-cors' })
+            .then(() => {
+                // Terus buka Google Calendar selepas data direkod
+                window.location.href = googleCalendarUrl;
+            })
+            .catch(() => {
+                // Failback jika internet slow, tetap buka kalendar
+                window.location.href = googleCalendarUrl;
+            });
+        } else {
+            // Jika belum setup Google Sheet, terus buka kalendar
+            window.location.href = googleCalendarUrl;
+        }
+    });
+</script>
+
+</body>
+</html>
